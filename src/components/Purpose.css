@@ -1,0 +1,108 @@
+.purpose-section {
+    background-color: var(--color-bg);
+    padding: var(--spacing-xl) 0;
+    color: var(--color-text-main);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.purpose-header-container {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.purpose-main-heading {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin: 0 auto;
+    max-width: 800px;
+    color: var(--color-text-main);
+}
+
+.purpose-content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 4.5rem;
+}
+
+.purpose-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: #000;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+}
+
+.purpose-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.95;
+}
+
+.purpose-play-button {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-main);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all var(--transition-fast);
+}
+
+.purpose-play-button:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.purpose-text-container {
+    display: flex;
+    align-items: stretch;
+    gap: 1.75rem;
+}
+
+.purpose-teal-line {
+    width: 6px;
+    background-color: var(--color-secondary); /* Cyan accent */
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.purpose-sub-heading {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-main);
+    margin: 0;
+    padding: 0.25rem 0;
+    letter-spacing: -0.02em;
+}
+
+/* Fallback for smaller screens */
+@media (max-width: 1024px) {
+    .purpose-content-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .purpose-header-container {
+        margin-bottom: 3rem;
+    }
+}

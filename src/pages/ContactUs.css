@@ -1,0 +1,228 @@
+/* Contact Us Custom Page Styles */
+
+.contact-blog-page {
+    background-color: #ffffff !important;
+    min-height: 100vh;
+    padding-top: 100px; /* offset for fixed navbar */
+    padding-bottom: 60px;
+    font-family: 'Inter', sans-serif;
+    color: #000000;
+}
+
+.contact-blog-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+/* Header Section */
+.contact-blog-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.contact-blog-badge {
+    background-color: #f4f4f4;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 8px;
+    align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.contact-blog-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    color: #000000;
+    margin: 0;
+}
+
+.contact-blog-header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-top: 8px;
+}
+
+.contact-blog-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #666666;
+    line-height: 1.5;
+    max-width: 580px;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Featured Split Contact Details Card */
+.contact-featured-post {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    min-height: 480px;
+    background-color: #fcfcfc;
+    overflow: hidden;
+    margin-bottom: 60px;
+}
+
+.contact-featured-left {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.contact-featured-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.contact-featured-right {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 24px;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: #fcfcfc;
+}
+
+.contact-info-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -1.0px;
+    color: #000000;
+    margin: 0;
+}
+
+.contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.contact-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-info-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.contact-info-val {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #000000;
+    font-weight: 600;
+}
+
+.contact-info-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+/* Contact Form Layout */
+.contact-form-section {
+    background-color: #fcfcfc !important;
+    border: 1px solid #f0f0f0 !important;
+    border-radius: 20px !important;
+    padding: 50px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-top: 4px solid var(--color-primary) !important;
+}
+
+.contact-form-section h3 {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 32px !important;
+    font-weight: 500 !important;
+    letter-spacing: -1.0px !important;
+    color: #000000 !important;
+    margin-bottom: 24px !important;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .contact-featured-post {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    
+    .contact-featured-left {
+        height: 300px;
+    }
+    
+    .contact-featured-right {
+        padding: 40px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-blog-title {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+    }
+
+    .contact-blog-header-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .contact-blog-subtitle {
+        max-width: 100%;
+    }
+
+    .contact-form-section {
+        padding: 30px !important;
+    }
+}

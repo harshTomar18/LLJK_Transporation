@@ -1,0 +1,175 @@
+.insights-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.insights-header {
+    margin-bottom: 3rem;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-text-main);
+}
+
+/* 
+ * The Asymmetric Grid 
+ * 3 Columns: 2fr | 1fr | 1fr
+ */
+.insights-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+/* Fallbacks for smaller screens */
+@media (max-width: 1024px) {
+    .insights-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 
+ * Columns setup
+ */
+.insights-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 
+ * Base Card Styling 
+ */
+.insight-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    height: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.insight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.insight-image-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background-color: #F1F5F9;
+}
+
+.insight-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-slow);
+}
+
+.insight-card:hover .insight-image {
+    transform: scale(1.04);
+}
+
+/* 
+ * Text Block Variations 
+ */
+.insight-content {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Color Themes Override for Light Theme */
+.theme-magenta,
+.theme-grey,
+.theme-teal {
+    background-color: var(--color-surface);
+}
+
+/* 
+ * Typography & Accents 
+ */
+.insight-category-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+
+.insight-accent-line {
+    width: 24px;
+    height: 3px;
+    margin-bottom: 0.6rem;
+    border-radius: 9999px;
+}
+
+.accent-magenta {
+    background-color: var(--color-primary); /* Use Primary Blue */
+}
+
+.accent-teal {
+    background-color: var(--color-secondary); /* Use Secondary Cyan */
+}
+
+.insight-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.insight-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text-main);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+/* Large Card Specific Overrides */
+.card-large .insight-image-wrapper {
+    height: 320px;
+}
+
+.card-large .insight-title {
+    font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+    line-height: 1.3;
+}
+
+/* Medium Card Image Height */
+.card-medium .insight-image-wrapper {
+    height: 180px;
+}
+
+/* Small Card (Text-only) Specific Style */
+.card-small {
+    justify-content: center;
+}
+
+.card-small .insight-content {
+    padding: 1.25rem 1.5rem;
+}
+
+.card-small .insight-title {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    font-weight: 600;
+}

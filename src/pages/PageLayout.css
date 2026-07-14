@@ -1,0 +1,71 @@
+/* Shared page layout styles for all inner pages */
+
+.page-main {
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    padding-top: 120px; /* Account for fixed header */
+    font-family: var(--font-family-main);
+}
+
+.page-hero {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 4.5rem 0 3.5rem;
+}
+
+.page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.page-hero p {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.page-content {
+    padding: 4rem 0 6rem;
+}
+
+.page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.page-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+}
+
+.page-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.page-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.page-card p {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}

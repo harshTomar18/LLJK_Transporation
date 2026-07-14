@@ -1,0 +1,698 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap');
+
+:root {
+  /* Premium Orange & Slate Theme Palette */
+  --color-primary: #FF5522;      /* Vibrant Orange */
+  --color-primary-hover: #E64A19;
+  --color-secondary: #FF7A45;    /* Secondary Orange/Peach Accent */
+  --color-secondary-hover: #FF5522;
+  --color-bg: #F8FAFC;           /* Background */
+  --color-surface: #FFFFFF;      /* Surface/Card */
+  --color-text-main: #0F172A;    /* Primary Text */
+  --color-text-muted: #64748B;   /* Secondary Text */
+  --color-border: #E2E8F0;       /* Border */
+  --color-success: #10B981;      /* Success */
+  --color-error: #EF4444;        /* Error */
+
+  --font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+
+  --transition-fast: 0.2s ease-in-out;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: var(--font-family-main);
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-dark {
+  background-color: #0F172A; /* Slate 900 for dark contrast sections */
+  color: #FFFFFF;
+}
+
+/* Animations */
+.animate-on-scroll {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-up {
+  transform: translateY(24px);
+}
+
+.fade-in {
+  /* Handled by standard opacity transition */
+}
+
+.scale-up {
+  transform: scale(0.97);
+}
+
+.slide-right {
+  transform: translateX(-24px);
+}
+
+/* Utilities */
+.text-accent {
+  color: var(--color-secondary); /* Cyan as secondary accent */
+}
+
+.text-primary {
+  color: var(--color-primary); /* Blue */
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Premium Card Design */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem;
+  transition: all var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 10px 10px -5px rgba(15, 23, 42, 0.02), 0 0 0 1px rgba(255, 85, 34, 0.08);
+  border-color: rgba(255, 85, 34, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl) !important;
+}
+
+/* Premium SaaS Background Grid Pattern */
+.bg-grid-pattern {
+  position: relative;
+}
+
+.bg-grid-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.35) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(255, 85, 34, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 6px 20px rgba(255, 85, 34, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-main);
+  border-color: var(--color-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background-color: #FFFFFF;
+  border-color: var(--color-text-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary.dark {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary.dark:hover {
+  background-color: #FFFFFF;
+  color: var(--color-text-main);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   GLOBAL SUBPAGE LIGHT THEME OVERRIDES (FOR ALL 30+ INNER CORPORATE PAGES)
+   ========================================================================== */
+
+/* 1. Inner page main wraps - consistent background and spacing */
+[class*="-page"],
+.page-main {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-main) !important;
+  padding-top: 130px !important;
+  padding-bottom: 80px !important;
+  width: 100% !important;
+}
+
+/* 2. Consistent alignment for containers and sections */
+[class*="-hero-container"],
+[class*="-content"],
+[class*="-form-section"] {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 3. Restricted text width inside content section for readability */
+[class*="-content"] {
+  max-width: 900px !important;
+  margin-top: 5rem !important;
+}
+
+/* 4. Page Heroes - consistent dimensions, shadows, and spacing */
+[class*="-hero"] {
+  position: relative !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  height: 520px !important; /* Fixed visual height for all heroes */
+  display: flex !important;
+  align-items: center !important;
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  width: 100% !important;
+}
+
+[class*="-bg-image"] {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 1 !important;
+  transform: none !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* 5. Subpage category labels / path paths */
+[class*="-subtitle-top"] {
+  color: var(--color-secondary) !important; /* Cyan accent */
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  font-size: 0.85rem !important;
+  text-transform: uppercase !important;
+  margin-bottom: 1.25rem !important;
+  padding-left: 3rem !important; /* Indent to match hero content */
+}
+
+/* 6. Frosted Glass overlays on Heroes - exact same design and spacing */
+[class*="-hero-overlay"] {
+  position: relative !important;
+  z-index: 2 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 3rem 3.5rem !important;
+  width: 55% !important;
+  max-width: 600px !important;
+  min-width: 320px !important;
+  margin-left: 3rem !important; /* Offset from left border */
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+[class*="-hero-overlay"] h1 {
+  color: var(--color-text-main) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  font-size: clamp(2rem, 3.5vw, 2.75rem) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 1rem 0 !important;
+  text-transform: none !important;
+}
+
+[class*="-hero-overlay"] p {
+  color: var(--color-text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 1.1rem !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* 7. Subpage Text & Paragraph visibility guarantees - no white text */
+[class*="-content"],
+[class*="-content"] p,
+[class*="-content"] li,
+[class*="-content"] span,
+[class*="-content"] div,
+[class*="-content"] strong,
+[class*="-content"] em,
+[class*="-content"] h1,
+[class*="-content"] h2,
+[class*="-content"] h3,
+[class*="-content"] h4,
+[class*="-content"] h5,
+[class*="-content"] h6 {
+  color: var(--color-text-main) !important;
+}
+
+[class*="-content"] p,
+[class*="-content"] li,
+[class*="-content"] span {
+  color: var(--color-text-muted) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+  margin-bottom: 1.75rem !important;
+}
+
+[class*="-content"] .intro-text,
+[class*="-content"] [class*="-highlight-text"] {
+  font-size: 1.35rem !important;
+  line-height: 1.5 !important;
+  font-weight: 600 !important;
+  color: var(--color-text-main) !important;
+  margin-bottom: 2.25rem !important;
+  margin-top: 1rem !important;
+}
+
+/* 8. Lists within subpages */
+[class*="-services-list"] p {
+  color: var(--color-text-main) !important;
+  font-weight: 700 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+[class*="-services-list"] ul {
+  list-style-type: none !important;
+  padding-left: 0 !important;
+}
+
+[class*="-services-list"] li {
+  border-bottom: 1px solid var(--color-border) !important;
+  color: var(--color-text-muted) !important;
+  padding: 14px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+[class*="-services-list"] li::before {
+  content: "•" !important;
+  color: var(--color-primary) !important; /* Unified Primary Blue bullet point */
+  font-size: 1.6rem !important;
+  margin-right: 12px !important;
+}
+
+/* 9. Contact Form & Action Panels */
+[class*="-form-section"] {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-top: 4px solid var(--color-primary) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 3rem 3.5rem !important;
+  margin-top: 4rem !important;
+}
+
+[class*="-form-section"] h3 {
+  color: var(--color-text-main) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-size: 1.75rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.form-label {
+  color: var(--color-text-main) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  background-color: #F8FAFC !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text-main) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 12px 14px !important;
+  transition: all var(--transition-fast) !important;
+  font-size: 0.95rem !important;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px rgba(255, 85, 34, 0.15) !important;
+  background-color: #FFFFFF !important;
+}
+
+.form-submit-btn {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--radius-md) !important;
+  padding: 14px 28px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 10px rgba(255, 85, 34, 0.15) !important;
+  transition: all var(--transition-fast) !important;
+  align-self: flex-start !important;
+}
+
+.form-submit-btn:hover {
+  background-color: var(--color-primary-hover) !important;
+  box-shadow: 0 6px 14px rgba(255, 85, 34, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 10. Global Accordion/Expandable overrides across all pages */
+[class*="-accordion-section"] {
+  max-width: 900px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin-top: 4rem !important;
+  margin-bottom: 4rem !important;
+}
+
+[class*="-accordion-container"] {
+  border-top: 1px solid var(--color-border) !important;
+}
+
+[class*="-accordion-item"] {
+  border-bottom: 1px solid var(--color-border) !important;
+  background-color: transparent !important;
+}
+
+[class*="-accordion-header"] {
+  width: 100% !important;
+  background: none !important;
+  border: none !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 24px 0 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: all var(--transition-fast) !important;
+}
+
+[class*="-accordion-header"] h3 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.35 !important;
+  transition: color var(--transition-fast) ease !important;
+}
+
+[class*="-accordion-header"]:hover h3 {
+  color: var(--color-primary) !important;
+}
+
+[class*="-accordion-icon"] {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 85, 34, 0.08) !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  color: var(--color-primary) !important;
+  flex-shrink: 0 !important;
+  margin-left: 20px !important;
+  transition: all var(--transition-fast) !important;
+}
+
+[class*="-accordion-header"]:hover [class*="-accordion-icon"] {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.05);
+}
+
+[class*="-accordion-content"] {
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[class*="-accordion-content-inner"] {
+  padding-bottom: 24px !important;
+  color: var(--color-text-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+}
+
+[class*="-accordion-content-inner"] p {
+  color: var(--color-text-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Unified Subpage Dark-Hero Banner Styles */
+.subpage-banner {
+  position: relative;
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  margin-top: 100px; /* Offset for fixed header */
+  color: #ffffff !important;
+  overflow: hidden;
+}
+
+.subpage-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75));
+  z-index: 1;
+}
+
+.subpage-banner-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+@keyframes borderGrow {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes bannerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subpage-banner-info {
+  position: relative;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subpage-banner-info::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  background-color: var(--color-primary);
+  height: 0;
+  animation: borderGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.subpage-banner-badge {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--color-primary) !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: bannerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.subpage-banner-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin: 0;
+  color: #ffffff !important;
+  text-transform: none !important;
+  opacity: 0;
+  animation: bannerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+@media (max-width: 768px) {
+  .subpage-banner {
+    height: 250px;
+    margin-top: 80px; /* Offset for smaller mobile header */
+  }
+
+  .subpage-banner-title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+}

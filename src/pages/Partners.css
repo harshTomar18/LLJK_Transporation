@@ -1,0 +1,393 @@
+/* Partners Page Custom Styles */
+
+.partners-blog-page {
+    background-color: #ffffff !important;
+    min-height: 100vh;
+    padding-top: 100px; /* offset for fixed navbar */
+    padding-bottom: 60px;
+    font-family: 'Inter', sans-serif;
+    color: #000000;
+}
+
+.partners-blog-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+/* Header Section */
+.partners-blog-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.partners-blog-badge {
+    background-color: #f4f4f4;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 8px;
+    align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.partners-blog-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    color: #000000;
+    margin: 0;
+}
+
+.partners-blog-header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-top: 8px;
+}
+
+.partners-blog-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #666666;
+    line-height: 1.5;
+    max-width: 580px;
+    opacity: 0.8;
+    margin: 0;
+}
+
+.partners-blog-view-all-btn {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 40px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.partners-blog-view-all-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Category Badges */
+.partners-category-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+}
+
+/* Image Containers and Hover Effects */
+.partners-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.partners-logo-content {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Hover Zoom overlay */
+.partners-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 16px;
+}
+
+/* Center Plus Icon */
+.partners-plus-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.partners-plus-circle svg {
+    color: #ffffff;
+}
+
+/* L-Shaped Corner Brackets */
+.partners-bracket {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid transparent;
+    transition: opacity 0.4s ease;
+    opacity: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.partners-bracket-tl {
+    top: 10px;
+    left: 10px;
+    border-top-color: #000000;
+    border-left-color: #000000;
+}
+
+.partners-bracket-tr {
+    top: 10px;
+    right: 10px;
+    border-top-color: #000000;
+    border-right-color: #000000;
+}
+
+.partners-bracket-bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-color: #000000;
+    border-left-color: #000000;
+}
+
+.partners-bracket-br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-color: #000000;
+    border-right-color: #000000;
+}
+
+/* Hover States on Image Wrapper */
+.partners-image-wrapper:hover .partners-logo-content {
+    transform: scale(1.08);
+}
+
+.partners-image-wrapper:hover::after {
+    opacity: 1;
+}
+
+.partners-image-wrapper:hover .partners-plus-circle {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.0);
+}
+
+.partners-image-wrapper:hover .partners-bracket {
+    opacity: 1;
+}
+
+/* Featured Post */
+.partners-featured-post {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    min-height: 480px;
+    background-color: #fcfcfc;
+    overflow: hidden;
+    margin-bottom: 48px;
+}
+
+.partners-featured-left {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.partners-featured-left .partners-featured-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+.partners-featured-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.partners-featured-right {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.partners-must-read-badge {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.partners-featured-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #000000;
+    margin: 0;
+}
+
+.partners-featured-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    color: #666666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.partners-featured-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto; /* Push to the bottom */
+    padding-top: 30px;
+}
+
+.partners-featured-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666666;
+}
+
+/* Grid */
+.partners-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.partners-grid-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.partners-card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+}
+
+.partners-card-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #000000;
+    margin: 0;
+    flex: 1;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .partners-featured-post {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    
+    .partners-featured-left {
+        height: 320px;
+    }
+    
+    .partners-featured-right {
+        padding: 40px;
+    }
+
+    .partners-blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .partners-blog-title {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+    }
+
+    .partners-blog-header-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .partners-blog-subtitle {
+        max-width: 100%;
+    }
+
+    .partners-blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .partners-featured-title {
+        font-size: 32px;
+        letter-spacing: -1.0px;
+    }
+}
+
+@media (max-width: 480px) {
+    .partners-blog-grid {
+        grid-template-columns: 1fr;
+    }
+}

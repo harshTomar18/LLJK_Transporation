@@ -1,0 +1,111 @@
+/* 
+ * Call To Action Section (Replaces Old Careers Section) 
+ */
+.cta-section {
+    width: 100%;
+}
+
+/* 
+ * Top Block: The Giant Quote
+ */
+.cta-quote-block {
+    background-color: var(--color-bg);
+    padding: 6rem 0;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cta-giant-quote {
+    color: var(--color-text-main);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    margin: 0 auto;
+    max-width: 900px;
+    text-transform: uppercase;
+}
+
+/* 
+ * Bottom Block: Split Actions
+ */
+.cta-split-block {
+    background-color: var(--color-surface);
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cta-split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem;
+}
+
+@media (max-width: 768px) {
+    .cta-split-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+/* Individual Action Columns */
+.cta-action-column {
+    display: flex;
+    align-items: flex-start;
+}
+
+.cta-accent-border {
+    width: 4px;
+    background-color: var(--color-primary); /* Primary Blue */
+    align-self: stretch;
+    margin-right: 1.5rem;
+    border-radius: 9999px;
+}
+
+.cta-action-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cta-action-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.cta-action-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+    font-weight: 500;
+}
+
+/* Custom Button Override */
+.btn.cta-btn-pink {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    transition: all var(--transition-fast);
+}
+
+.btn.cta-btn-pink:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn.cta-btn-pink::before {
+    display: none; /* Disable global button hover wash effect */
+}

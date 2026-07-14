@@ -1,0 +1,314 @@
+.hero-split-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 750px;
+    background-color: #0B0C10;
+    overflow: hidden;
+}
+
+/* ============================================
+   BACKGROUND LAYER (HARBOR CARGO YARD)
+   ============================================ */
+.hero-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(11, 12, 16, 0.95) 0%, rgba(11, 12, 16, 0.82) 45%, rgba(11, 12, 16, 0.7) 100%);
+    z-index: 2;
+}
+
+/* ============================================
+   LEFT PANEL (TEXT CONTENT & STATS)
+   ============================================ */
+.hero-left-main-info {
+    position: relative;
+    z-index: 10;
+    color: #FFFFFF;
+    max-width: 580px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 8%;
+    box-sizing: border-box;
+    padding-top: 100px; /* Offset for floating header trapezoid */
+}
+
+/* Sub-heading Pill Badge */
+.hero-split-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid var(--color-primary);
+    background-color: rgba(11, 12, 16, 0.85);
+    color: #FFFFFF;
+    padding: 8px 20px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    align-self: flex-start;
+}
+
+.hero-split-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary);
+}
+
+/* Title & Description */
+.hero-split-title-main {
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #FFFFFF !important;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.hero-split-desc-main {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin-bottom: 2.75rem;
+    line-height: 1.65;
+    font-weight: 400;
+    max-width: 500px;
+}
+
+/* Actions: Orange Quote Button and avatars stack */
+.hero-split-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-quote-action-btn {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #FFFFFF !important;
+    border-radius: 9999px !important;
+    padding: 1rem 2.25rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 20px rgba(255, 85, 34, 0.35) !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.hero-quote-action-btn:hover {
+    background-color: var(--color-primary-hover) !important;
+    border-color: var(--color-primary-hover) !important;
+    box-shadow: 0 8px 24px rgba(255, 85, 34, 0.45) !important;
+    transform: translateY(-2px) !important;
+}
+
+.hero-stats-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-avatar-stack {
+    display: flex;
+    align-items: center;
+}
+
+.hero-stack-avatar-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #0B0C10;
+    margin-right: -14px;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform var(--transition-fast);
+}
+
+.hero-stack-avatar-img:hover {
+    transform: scale(1.08) translateY(-2px);
+    z-index: 10;
+}
+
+.hero-avatar-counter {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #0B0C10;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    box-shadow: 0 4px 10px rgba(255, 85, 34, 0.25);
+}
+
+.hero-avatar-meta-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   RIGHT PANEL (TRUCK STRIPE & GEOMETRIC ACCENTS)
+   ============================================ */
+.hero-truck-stripe-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    display: inline-block;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hero-truck-stripe-img {
+    height: 100%;
+    width: auto;
+    display: block;
+    pointer-events: auto;
+    user-select: none;
+}
+
+/* Orange borders aligned with slanted boundaries in hero-3.webp */
+.hero-orange-line-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary);
+    clip-path: polygon(42.6% 0, 44% 0, 1.4% 100%, 0% 100%);
+    z-index: 6;
+}
+
+.hero-orange-line-right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary);
+    clip-path: polygon(98.6% 0, 100% 0, 58.4% 100%, 57% 100%);
+    z-index: 6;
+}
+
+/* Bottom-right solid orange triangle */
+.hero-bottom-right-wedge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary);
+    clip-path: polygon(72% 100%, 100% 55%, 100% 100%);
+    z-index: 4;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1200px) {
+    .hero-left-main-info {
+        padding-left: 5%;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-split-section {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+    }
+
+    .hero-left-main-info {
+        position: relative;
+        padding: 8rem 2rem 4rem 2rem;
+        height: auto;
+        min-height: 500px;
+        width: 100%;
+        max-width: none;
+        justify-content: flex-start;
+    }
+
+    .hero-split-title-main {
+        font-size: 2.8rem;
+    }
+
+    .hero-truck-stripe-container {
+        position: relative;
+        height: 380px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        background-color: #0B0C10;
+        overflow: hidden;
+    }
+
+    .hero-truck-stripe-img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+    }
+
+    /* Hide the slanted overlay borders/wedges on mobile views */
+    .hero-orange-line-left,
+    .hero-orange-line-right,
+    .hero-bottom-right-wedge {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-left-main-info {
+        padding-top: 7rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero-split-title-main {
+        font-size: 2.2rem;
+    }
+
+    .hero-split-desc-main {
+        font-size: 1.0rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-split-actions-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        width: 100%;
+    }
+
+    .hero-quote-action-btn {
+        width: 100%;
+    }
+
+    .hero-truck-stripe-container {
+        height: 280px;
+    }
+}

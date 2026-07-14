@@ -1,0 +1,532 @@
+/* ============================================
+   HEADER BASE + TOP BAR
+   ============================================ */
+.header-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all var(--transition-fast);
+    background-color: transparent;
+    border-bottom: none;
+    filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.12));
+}
+
+.header-container.scrolled {
+    background-color: transparent;
+    box-shadow: none;
+    border-color: transparent;
+    filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.18));
+}
+
+.top-bar {
+    background-color: var(--color-primary); /* Solid Orange */
+    padding: 10px 0;
+    font-size: 0.82rem;
+    border-bottom: none;
+    color: #FFFFFF;
+}
+
+.top-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar-nav {
+    display: flex;
+    gap: 1.8rem;
+    font-weight: 500;
+}
+
+.top-bar-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-link-hover {
+    color: rgba(255, 255, 255, 0.95);
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+.nav-link-hover:hover {
+    color: #FFFFFF;
+    opacity: 1;
+    transform: translateY(-0.5px);
+}
+
+/* ============================================
+   MAIN BAR (Floating slanted white block)
+   ============================================ */
+.main-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6rem 12px 6.5rem !important; /* pad left & right to clear the slant cuts */
+    background-color: #FFFFFF !important;
+    clip-path: polygon(0 0, 100% 0, 97.5% 100%, 2.5% 100%);
+    transition: all var(--transition-fast);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-decoration: none;
+    border: none;
+    background: none;
+}
+
+.logo-icon {
+    display: flex;
+    gap: 3px;
+    margin-right: 10px;
+    height: 24px;
+    align-items: flex-end;
+}
+
+.logo-bar {
+    width: 4px;
+    border-radius: 2px;
+}
+
+.logo-bar-1 {
+    background: var(--color-primary);
+    height: 100%;
+}
+
+.logo-bar-2 {
+    background: var(--color-secondary);
+    height: 70%;
+}
+
+.logo-bar-3 {
+    background: var(--color-primary-hover);
+    height: 85%;
+}
+
+.logo-bar-4 {
+    background: var(--color-secondary-hover);
+    height: 50%;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--color-text-main);
+}
+
+/* ============================================
+   PRIMARY NAV BUTTONS
+   ============================================ */
+.primary-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-item-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.nav-item-btn:hover {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+}
+
+.nav-item-btn.nav-item-active {
+    background-color: rgba(37, 99, 235, 0.06);
+    color: var(--color-primary);
+}
+
+.nav-chevron {
+    transition: transform var(--transition-fast) ease;
+    color: var(--color-text-muted);
+}
+
+.nav-item-btn:hover .nav-chevron,
+.nav-item-btn.nav-item-active .nav-chevron {
+    color: var(--color-primary);
+}
+
+.nav-chevron.rotated {
+    transform: rotate(180deg);
+}
+
+.header-divider {
+    display: none;
+}
+
+/* ============================================
+   MEGA DROPDOWN PANEL
+   ============================================ */
+.mega-dropdown-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 998;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.mega-dropdown-wrapper > .mega-dropdown-panel {
+    pointer-events: all;
+    flex: 1;
+}
+
+.mega-dropdown-panel {
+    background-color: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    animation: dropdownSlideDown var(--transition-fast) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    height: 100%;
+    overflow-y: auto;
+}
+
+@keyframes dropdownSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mega-dropdown-inner {
+    display: grid;
+    grid-template-columns: 240px 320px 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding: 3rem 2rem 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.mega-dropdown-tagline {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--color-border);
+    min-height: 180px;
+}
+
+.mega-dropdown-tagline p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.mega-dropdown-categories {
+    padding-right: 1.5rem;
+}
+
+.mega-dropdown-subitems {
+    padding-left: 1rem;
+}
+
+.mega-dropdown-heading {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mega-dropdown-cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mega-cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: all var(--transition-fast) ease;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    border-radius: var(--radius-sm);
+}
+
+.mega-cat-item:hover,
+.mega-cat-item.active {
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+}
+
+.mega-dropdown-flat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mega-dropdown-flat-list a {
+    color: var(--color-text-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    display: block;
+}
+
+.mega-dropdown-flat-list a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS & HAMBURGER MENU
+   ============================================ */
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+}
+
+.hamburger-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: color var(--transition-fast);
+}
+
+.hamburger-btn:hover {
+    color: var(--color-primary);
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 999;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all var(--transition-fast);
+}
+
+.mobile-menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    box-shadow: var(--shadow-lg);
+}
+
+.mobile-menu-inner {
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.mobile-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-nav-item {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.25rem;
+}
+
+.mobile-nav-btn {
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    color: var(--color-text-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.mobile-nav-btn:hover {
+    color: var(--color-primary);
+}
+
+.mobile-nav-chevron {
+    transition: transform var(--transition-fast) ease;
+    color: var(--color-text-muted);
+}
+
+.mobile-nav-chevron.rotated {
+    transform: rotate(180deg);
+}
+
+.mobile-sub-menu {
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: mobileFadeIn var(--transition-fast) ease;
+}
+
+@keyframes mobileFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-sub-category {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-cat-title {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.mobile-sub-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-sub-menu a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.mobile-sub-menu a:hover {
+    color: var(--color-primary);
+}
+
+.mobile-secondary-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.mobile-secondary-nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.mobile-secondary-nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Hover Effects for Circular buttons in header */
+.search-circle-btn:hover {
+    background-color: #E2E8F0 !important;
+    transform: scale(1.05);
+}
+
+.hamburger-circle-btn:hover {
+    background-color: var(--color-primary) !important;
+    transform: scale(1.05);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .top-bar {
+        display: none; /* Hide top bar on mobile */
+    }
+
+    .primary-nav,
+    .header-quote-btn {
+        display: none; /* Hide links and quote button on mobile */
+    }
+
+    .main-bar-container {
+        padding: 12px 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.35rem;
+    }
+
+    .logo-icon {
+        height: 20px;
+    }
+    
+    .search-circle-btn {
+        display: none !important; /* Hide search circle on very small phones to save space */
+    }
+}
